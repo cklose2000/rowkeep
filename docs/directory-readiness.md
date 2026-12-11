@@ -128,3 +128,16 @@ Counts across both tables: 60 pass, 7 gaps fixed, 4 gaps left and 9 cannot tell.
 [policy]: https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy
 [terms]: https://support.claude.com/en/articles/13145338-anthropic-software-directory-terms
 [marks]: https://www.anthropic.com/legal/trademark-guidelines
+
+## Verified status (separate from the listing)
+
+Verified is a badge for the publishing organization, not a review of the plugin.
+The request filed November 23, 2026 was not granted on December 4, 2026: Anthropic
+verifies registered organizations only and could not confirm one behind the request,
+which named an individual. Paid plan and proven domain (`ckrockai.com`) were met.
+
+- A new request is possible from December 19, 2026 (US Eastern). It needs the legal
+  name of a registered organization that matches the website and domain.
+- An appeal is possible until June 4, 2027. A rejection upheld on appeal blocks Verified
+  for 12 months, so appeal only with new evidence.
+- The listing submission above does not depend on Verified.
