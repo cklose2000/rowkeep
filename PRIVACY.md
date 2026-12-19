@@ -101,9 +101,10 @@ Rowkeep sends no telemetry to its authors; what you put in a support or security
 goes to the channel you choose. An issue on the repository is public, so leave out your
 log's link and anything from your rows.
 
-The skill does use Claude's own tools, inside your account: to list your artifacts (to find
-your log), to read and write the two artifacts' databases, and, during setup only, to
-publish the two pages. The two pages run JavaScript in the browser of whoever opens them;
+The skill uses Claude's own tools in your account to list artifacts, find your log and
+vault, and read and write their databases. Setup publishes both pages. If you ask to
+restore a log or repair its access rules, Claude can publish a replacement log or update
+the existing log page. The two pages run JavaScript in the browser of whoever opens them;
 the log's page asks for the viewer's account id on that artifact, to show them their own
 waiting rows, and for nothing else about them. If you schedule the morning session, it runs
 in your account with the database tool and the shell, no connectors and no mail, and sends

@@ -17,11 +17,31 @@ In Claude Code 2.1.275 or later:
 /plugin install rowkeep --marketplace cklose2000/rowkeep
 ```
 
-Then say "set up Rowkeep".
+In Claude Chat or Cowork, open **Plugins → Add → Add marketplace**, enter
+`https://github.com/cklose2000/rowkeep`, then install **Rowkeep**. Availability depends on
+your account and organization settings. To install just the skill in Claude Chat, download
+[`rowkeep.skill` from Releases](https://github.com/cklose2000/rowkeep/releases/latest) and
+upload it under **Customize → Skills**. Enable code execution where required.
 
-For claude.ai, get `rowkeep.skill` from the repository's releases: in claude.ai open
-Customize, then Skills, choose Add skill, then Upload skill (older layouts have Skills
-under Settings); code execution must be on.
+Say “Set up Rowkeep” in a session that can publish artifacts. Claude asks before creating
+your private log and backup vault. Choose whether logging is manual or automatic. Open the
+log link Claude gives you to see what was recorded. Keep the vault private.
+
+## Which Claude clients work
+
+| Feature | Claude Chat (web or desktop) | Cowork | Claude Code |
+| --- | --- | --- | --- |
+| Load the Rowkeep skill | Supported by Claude | Supported by Claude | Supported by Claude. A shell and Python 3.8+ run the bundled script. |
+| Create the log and vault | Requires artifact listing, publishing with database access rules, and database tools | The skill loads. Setup is unverified and needs the same capabilities. | Requires the `Artifact` publishing tool and `ArtifactData`. |
+| Write and look up records, review follow-ups, and draft sequence steps | Requires database access to the log and code execution | Unverified. Requires the same database and shell access. | Requires `ArtifactData` and the shell. |
+| Seal waiting rows, check the ledger, or copy to and restore from the vault | Uses inline database reads and writes in small batches. A full check of a large log requires Claude Code. | Unverified. Requires database tools and access to the relevant artifacts. | Uses file-based database reads and writes when available, including for a full ledger check. |
+| Open and reload the log or vault page | Open the artifact link in a browser signed in to an account with access. | Same artifact link and access rules. | Same artifact link and access rules. |
+| Schedule a weekday brief | Requires Claude scheduling, database tools and a shell in the scheduled session. | Only with those same capabilities. Unverified here. | Requires an available scheduling tool. The session must have the database tools and shell. |
+
+Plugin installation can succeed when the artifact tools are unavailable. If setup reports
+missing tools, use a session with publishing and database access. If a read or write cannot
+find the log, provide your log's link and check that you are signed in with the right
+account and access. See [Claude's client support table](https://claude.com/docs/plugins/platform-support).
 
 ## What you can ask
 
@@ -55,17 +75,22 @@ https://github.com/cklose2000/rowkeep/blob/main/docs/REVIEW.md
   and folders it is given, in a working folder Claude chooses. It opens no network
   connection.
 - **Uses Claude's own tools,** in your account: to list your artifacts, so as to find your
-  log; to read and write the databases of your log and your vault; and, during setup only,
-  to publish the two pages.
+  log and vault, and to read and write their databases. Setup publishes the two pages.
+  When you ask to restore a lost log or repair its access rules, Claude can publish a
+  replacement log or update the existing log page.
 - **Stores:** rows, an index and the member list (with each person's own choice about
   automatic logging) in the database of an artifact in your own account, your log; a copy
   of the rows in a second artifact, your vault; and the morning briefs in the log, if you
   schedule them. Working files stay in the session's sandbox or on your machine, and what a
-  session read and wrote is in its conversation.
+  session read and wrote is in its conversation. The log can contain personal data such as
+  names, employers, roles, and artifact member IDs. Rowkeep applies no automatic expiry.
   [PRIVACY.md](https://github.com/cklose2000/rowkeep/blob/main/PRIVACY.md) lists each
   place and how to remove it.
-- **Sends:** nothing to the authors of this plugin or to any other service. There is no
-  telemetry.
+- **Sends:** record data goes to Claude's artifact tools and may appear in your Claude
+  conversation. Rowkeep sends no records or telemetry to its authors or to any third-party
+  service. If you share your log, the people you grant access to can see its sealed rows,
+  index, member list and briefs. The owner and editors can also read other members' waiting
+  rows. A private, unshared log is scoped to the owning account by Claude's artifact permissions.
 - **Fetches:** nothing from outside. The script and the two pages load no outside code,
   fonts or data. The two pages do run JavaScript, in the browser of whoever opens them, to
   read the artifact's own database and draw it.
@@ -94,16 +119,15 @@ never to read its memory of you or your past chats to fill the log.
   are personal data too. Nothing enforces either: what you ask to have logged is logged.
 - **The credential check is a net, not a guarantee.** The script drops fields named like
   credentials and masks text shaped like common tokens. Do not paste secrets and rely on it.
-- **Setup needs a session that can publish artifacts:** Claude Code, or a claude.ai chat
-  that has the tools to publish one. After setup, logging needs a chat that has the
-  artifact database tools and access to the log.
 - **Status: experimental.** See the repository for what has and has not been tested. A
   shared log has been run by the author with two people, and not with more.
 
 ## Support and privacy
 
-Questions and problems: open an issue at https://github.com/cklose2000/rowkeep/issues.
-Privacy: https://github.com/cklose2000/rowkeep/blob/main/PRIVACY.md. In short, the authors
-of this plugin receive no data of any kind.
+For help, [open a GitHub issue](https://github.com/cklose2000/rowkeep/issues). Issues are
+public. Keep log links and records out of them. For a security issue, follow the
+[private reporting instructions](https://github.com/cklose2000/rowkeep/blob/main/SECURITY.md#reporting-a-problem).
+The [privacy policy](https://github.com/cklose2000/rowkeep/blob/main/PRIVACY.md) explains
+how to remove artifact data, conversations, schedules and local working files.
 
 Licence: Apache-2.0.

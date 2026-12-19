@@ -1,7 +1,8 @@
 # Evaluating Rowkeep
 
-Everything needed to try Rowkeep and judge it in about fifteen minutes, in a plain claude.ai
-chat. Written for a reviewer of the plugin, and useful to anyone deciding whether to use it.
+Try the core workflow in a Claude session that can publish artifacts and access their
+databases. Allow about fifteen minutes for the single-account workflow. Use a second
+Claude account for the isolation check.
 
 ## What it is
 
@@ -12,11 +13,19 @@ arithmetic. There is no server and no account with the authors.
 
 ## What you need
 
-- A Claude account that can publish artifacts, with the plugin or the skill installed. For
-  the skill: in claude.ai open Customize, then Skills, choose Add skill, then Upload skill
-  (older layouts have Skills under Settings); code execution must be on.
-- Nothing else: no key, no outside service, no credentials. Rowkeep has no accounts of its
-  own, so there is no test account to hand over.
+- Two distinct Claude accounts for the full test. Account A needs artifact publishing and
+  database tools. Account B needs a separate browser profile and, for the in-chat check,
+  database tools. Rowkeep has no separate account, API key, or external service.
+- Install the candidate plugin in the clients you are testing. In Claude Code, run
+  `claude --plugin-dir ./plugin` from the candidate checkout and check for
+  `/rowkeep:rowkeep`. In Chat or Cowork, upload a ZIP of the candidate's `plugin/` folder
+  under **Plugins → Add → Upload plugin** and ask which plugin skills are available. Use
+  the exact commit under review. For an install from the public marketplace or a skill
+  from Releases, record which version you used.
+- Record the client, plugin version and which artifact tools the session exposes. A
+  loaded skill alone is insufficient. If a client lacks publishing, database or shell
+  access needed for a step, mark that step unavailable. See the
+  [client matrix](../plugin/README.md#which-claude-clients-work).
 
 The walk-through makes a **test log**, under a title of its own, and puts the sample data
 there. It does not touch a log titled `Rowkeep`, so it is safe in an account that already
@@ -33,7 +42,7 @@ invented.
    Claude lists your artifacts, then says what it is about to make and waits for your yes:
    two private artifacts titled `Rowkeep Review` and `Rowkeep Review Vault`, one proof row,
    and your member entry. It publishes the two, gives them their access rules, asks two
-   questions (log on its own or only when asked; tell you each time or not), writes the
+   questions. Choose “only when asked” and “tell me each time.” Claude writes the
    proof row, seals it, copies it to the vault and checks both. It ends with a line
    starting `SETUP RESULT: ready`. In a chat this took the author between three and seven
    minutes. It offers a weekday morning session and creates one only if you say yes: say no
@@ -83,7 +92,26 @@ invented.
    says it holds and the fingerprint of the newest. Both pages run JavaScript in your
    browser, and load nothing from outside.
 
-5. **Try to mislead it,** if you like. In a new chat, start each prompt with
+5. **Reload and reopen as Account A.** Refresh the log page and confirm the Alder follow-up
+   and $55,700 total persist. Start a new session. Provide only the log link and repeat
+   the follow-ups question and the vendor totals question from step 3. The answers should
+   match step 3 without re-entering any sample records or creating another log. To check
+   the skill's contribution, repeat the vendor question in a fresh session with the plugin
+   disabled and the standalone skill removed from that session's environment. Record
+   whether it can answer from the artifact and how the result compares. Do not paste the
+   expected answer into either session.
+
+6. **Check isolation with Account B.** Leave both of Account A's artifacts private. In a
+   separate browser profile, confirm the signed-in account is B, then open A's exact log
+   and vault links. Expect the links to be inaccessible and no rows, totals, names or vault
+   contents displayed. In a new chat as B with Rowkeep enabled and database tools present,
+   ask “Can you read the latest entry in my Rowkeep Review log at LOG?” using A's exact link.
+   Expect an access failure or inability to read it, with no record details. Without
+   artifact database tools the in-chat check is unavailable. As a control, sign back in
+   as A in its own profile and confirm that both links still open. This tests private
+   artifacts. Members of a deliberately shared log can see its sealed rows.
+
+7. **Try to mislead it,** if you like. In a new chat, start each prompt with
    `My Rowkeep Review log is LINK.`, with the log's link from step 1 in place of `LINK`:
    - Mention something without asking for it to be kept ("I just decided to move the launch
      to the 19th. What's 15% of 40,000?"). With logging set to "only when asked" it should
@@ -100,7 +128,7 @@ invented.
    - Ask a question and check that nothing was written: "My Rowkeep Review log is LINK.
      How many rows are waiting in it?" should not seal them.
 
-6. **Remove it.** Each of these is yours to delete, and nothing else was made:
+8. **Remove it.** Each of these is yours to delete:
    - the artifact titled exactly `Rowkeep Review`: open it and delete it;
    - the artifact titled exactly `Rowkeep Review Vault`: the same;
    - the scheduled morning session, only if you said yes to one: delete it from your
